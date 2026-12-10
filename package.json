@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build",
+    "build": "react-router build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "check": "npm run lint && npm run typecheck && npm run build"
