@@ -4,5 +4,5 @@ import type { Config } from "@react-router/dev/config";
 // then React takes over in the browser. No server runs in production.
 export default {
   ssr: false,
-  prerender: ["/", "/projects/solaris", "/404"],
+  prerender: ["/", "/projects/solaris", "/projects/h-tech", "/404"],
 } satisfies Config;
