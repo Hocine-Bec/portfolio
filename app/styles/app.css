@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* =====================================================================================================
+   Design tokens. Dark only: one surface scale, one text scale, one accent (the main action and what is "now").
+   ===================================================================================================== */
+@theme {
+  --color-bg: #06070a;
+  --color-panel: #0d0f13;
+  --color-panel-2: #13161b;
+  --color-sunken: #0a0c0f;
+  --color-line: #22252b;
+  --color-line-2: #33373e;
+  --color-outline: #5b6069;
+  --color-fg: #f4f5f7;
+  --color-text: #c4c8ce;
+  --color-muted: #8b9099;
+  --color-accent: #5ffa74;
+  --color-accent-hover: #82f794;
+  --color-on-accent: #06070a;
+  --color-bad: #ff8a7a;
+
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* the layout switches at 1021px (side by side) and 640px (phones) */
+  --breakpoint-sm: 40.0625rem;
+  --breakpoint-lg: 63.8125rem;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Variable fonts, Latin subset, self-hosted */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/fonts/sora-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-var.woff2") format("woff2");
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  [id] {
+    scroll-margin-top: 90px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+  code {
+    @apply rounded-md border border-line bg-panel-2 px-1.5 py-px font-mono text-[0.88em] whitespace-nowrap text-fg;
+  }
+  @media (max-width: 640px) {
+    body {
+      font-size: 16px;
+    }
+  }
+}
+
+/* =====================================================================================================
+   Small shared pieces used across pages.
+   ===================================================================================================== */
+@utility container-site {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: 40px;
+  @media (max-width: 640px) {
+    padding-inline: 18px;
+  }
+}
+
+/* the small uppercase label: section numbers, captions, field names */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* a dark window: a bar with three dots and a label, then its content */
+@utility window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
