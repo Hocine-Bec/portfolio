@@ -1,0 +1,139 @@
+/* =====================================================================================================
+   The system map (Solaris case study): one request played through the system, before and after the fix.
+   The drawing is SVG, built and animated by components/case-study/system-map/engine.ts.
+   ===================================================================================================== */
+.system-map {
+  margin-top: 26px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-2);
+  border-radius: 18px;
+  background: var(--color-sunken);
+}
+.system-map .map-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+.system-map .segment {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 999px;
+}
+.system-map .segment button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 500 14px var(--font-sans);
+  color: var(--color-text);
+  cursor: pointer;
+  appearance: none;
+}
+.system-map .segment button:hover {
+  color: var(--color-accent);
+}
+.system-map .segment button[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.system-map .replay {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  cursor: pointer;
+  appearance: none;
+}
+.system-map .replay:hover {
+  color: var(--color-accent);
+}
+.system-map .map-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+}
+.system-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.system-map .map-side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+  border-left: 1px solid var(--color-line);
+}
+.system-map .metric-label {
+  margin: 0 0 8px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.system-map .metric {
+  margin: 0;
+  font: 600 34px/1.05 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+.system-map .metric.is-bad { color: var(--color-bad); }
+.system-map .metric.is-good { color: var(--color-accent); }
+.system-map .metric small {
+  display: block;
+  margin-top: 6px;
+  font: 500 15px/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.system-map .caption {
+  margin: 0;
+  min-height: 64px;
+  font-size: 14.5px;
+  color: var(--color-fg);
+}
+.system-map .caption i {
+  display: block;
+  margin-top: 6px;
+  font: 400 12px var(--font-mono);
+  font-style: normal;
+  color: var(--color-muted);
+}
+
+/* inside the SVG */
+.system-map .m-node rect { fill: var(--color-panel); stroke: var(--color-line-2); stroke-width: 1.2; transition: stroke 0.3s, fill 0.3s; }
+.system-map .m-node.hot rect { stroke: var(--color-accent); fill: #0f1a12; }
+.system-map .m-node.slow rect,
+.system-map .m-node.down rect { stroke: var(--color-bad); fill: #1c1110; }
+.system-map .m-node .t { font: 600 15px var(--font-sans); fill: var(--color-fg); }
+.system-map .m-node .s { font: 400 11px var(--font-mono); fill: var(--color-muted); }
+.system-map .m-node .x { font: 600 11px var(--font-mono); fill: var(--color-bad); opacity: 0; transition: opacity 0.2s; }
+.system-map .m-node.down .x { opacity: 1; }
+.system-map .m-node.down .s { opacity: 0; }
+.system-map .m-node.down .t { opacity: 0.45; }
+.system-map .wire { fill: none; stroke: var(--color-line-2); stroke-width: 1.5; }
+.system-map .wire.dash { stroke-dasharray: 4 5; }
+.system-map .wire-label { font: 400 11px var(--font-mono); fill: var(--color-muted); opacity: 0; transition: opacity 0.3s; }
+.system-map .later { font: 500 11px var(--font-mono); letter-spacing: 0.08em; fill: var(--color-muted); opacity: 0; transition: opacity 0.4s; }
+.system-map .wire-label.on,
+.system-map .later.on { opacity: 1; }
+.system-map .progress { fill: var(--color-bad); }
+.system-map .pop { font: 600 12px var(--font-mono); }
+
+@media (max-width: 1020px) {
+  .system-map .map-body { grid-template-columns: 1fr; }
+  .system-map .map-side { border-left: 0; border-top: 1px solid var(--color-line); }
+}
+@media (max-width: 640px) {
+  .system-map .metric { font-size: 28px; }
+  .system-map .segment { width: 100%; }
+  .system-map .segment button { flex: 1; padding: 7px 8px; font-size: 13px; }
+}
