@@ -34,10 +34,11 @@ npm run check      # lint + type check + build (what CI runs)
 | `app/components/ui/` | Shared pieces: buttons, section header, icons, screenshot frame, tags, scroll reveal. |
 | `app/styles/` | Tokens, fonts and base styles (`app.css`), and the CSS of the complex pieces. |
 
-## Before the first deploy
+## Deploy
 
-- Set `site.url` in `app/content/site.ts` to the site's address, so link previews get their URL and image.
-- Vercel: `vercel.json` sets the build (`npm run build`, output `build/client`); no dashboard change should be needed.
+- Live at https://hocine-bechebil.vercel.app; Vercel deploys `main`. `vercel.json` sets the build (`npm run build`,
+  output `build/client`).
+- `site.url` in `app/content/site.ts` is that address: link previews use it for their URL and image.
 
 ## Accessibility and motion
 

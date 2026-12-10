@@ -7,7 +7,7 @@ import { site } from "~/content/site";
 import { pageMeta } from "~/lib/meta";
 
 export const meta = () =>
-  pageMeta({ title: `${site.name} · ${site.role}`, description: site.description, path: "/", image: "/images/solaris-site.webp" });
+  pageMeta({ title: `${site.name} · ${site.role}`, description: site.description, path: "/", image: "/images/og-home.jpg" });
 
 export default function Home() {
   return (

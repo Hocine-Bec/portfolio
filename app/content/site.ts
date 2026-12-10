@@ -8,9 +8,8 @@ export const site = {
   email: "hocinebechebil.dev@gmail.com",
   github: "https://github.com/Hocine-Bec",
   linkedin: "https://linkedin.com/in/hocine-bechebil",
-  /** The site's public address, without a trailing slash. Needed for link previews (og:url, og:image).
-   *  Empty until the domain is known: pages then skip the tags that need it. */
-  url: "",
+  /** The site's public address, without a trailing slash. Used by link previews (og:url, og:image). */
+  url: "https://hocine-bechebil.vercel.app",
   description:
     "Software Developer @RmbTech | Go Backend Engineer | gRPC · PostgreSQL · Prometheus | High-throughput, low-latency systems",
 } as const;

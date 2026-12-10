@@ -6,7 +6,7 @@ export const hTechCase = {
   meta: {
     title: "H-Tech · project · Hocine Bechebil",
     description: "H-Tech: an e-commerce backend in Go for a store that sells computer hardware. Ongoing.",
-    image: "/images/h-tech-shop-mockup.webp",
+    image: "/images/og-h-tech.jpg",
   },
   opening: {
     kicker: "Project · 02 · Ongoing",

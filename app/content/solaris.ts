@@ -8,7 +8,7 @@ export const solarisCase = {
     title: "Solaris · case study · Hocine Bechebil",
     description:
       "Solaris: a CRM and marketing site for a fictional solar installer, built solo in ASP.NET Core, PostgreSQL and React, then load-tested and measured.",
-    image: "/images/solaris-site.webp",
+    image: "/images/og-solaris.jpg",
   },
   opening: {
     kicker: "Case study · 01 · Finished · deployed",
