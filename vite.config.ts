@@ -1,16 +1,10 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react-swc'
+import { reactRouter } from "@react-router/dev/vite";
+import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'icons': ['react-icons'],
-        }
-      }
-    }
-  }
-})
+  plugins: [tailwindcss(), reactRouter()],
+  // "~/..." means app/... (the same alias as tsconfig.json)
+  resolve: { alias: { "~": fileURLToPath(new URL("./app", import.meta.url)) } },
+});

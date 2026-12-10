@@ -1,31 +1,17 @@
-# Dependencies
+# dependencies
 node_modules/
 
-# Build output
-dist/
+# build output
 build/
+.react-router/
 
-# Environment variables
+# environment
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Editor directories and files
+# logs and editors
+*.log
+.DS_Store
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.DS_Store
-
-# Temporary files
-*.log
-.cache/
