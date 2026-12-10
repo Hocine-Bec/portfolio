@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ButtonLink } from "~/components/ui/Button";
+import { Logo } from "~/components/ui/Logo";
 import { nav, site } from "~/content/site";
 import { useIsWide } from "~/hooks/useMediaQuery";
 
@@ -50,11 +51,8 @@ export function SiteHeader() {
   return (
     <header ref={header} className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur-[14px]">
       <div className="container-site grid h-[68px] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
-        <Link to="/" className="inline-flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-[-0.01em] text-fg transition-colors hover:text-accent">
-          <b aria-hidden="true" className="grid size-[26px] place-items-center rounded-[7px] bg-accent font-display text-xs font-bold text-on-accent">
-            {site.initials}
-          </b>
-          {site.name}
+        <Link to="/" aria-label={`${site.name}, home`} className="inline-flex items-center gap-[11px] text-fg transition-colors hover:text-accent">
+          <Logo />
         </Link>
 
         <nav aria-label="Main" className="hidden gap-1 lg:flex">

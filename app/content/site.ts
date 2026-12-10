@@ -2,7 +2,6 @@
 
 export const site = {
   name: "Hocine Bechebil",
-  initials: "HB",
   role: "Software Developer",
   location: "Mostaganem, Algeria",
   email: "hocinebechebil.dev@gmail.com",
