@@ -1,0 +1,51 @@
+/* Scroll motion: blocks rise into view once (see useInView / <Reveal>). Without JS, or with reduced motion,
+   everything is simply shown. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* before/after bars grow when they come into view */
+.js .bars .bar-fill {
+  transform: scaleX(0);
+  transition: transform 1.1s var(--ease-out-soft);
+}
+.js .bars.is-in .bar-fill {
+  transform: scaleX(1);
+}
+.js .bars.is-in .bar-row:nth-child(even) .bar-fill {
+  transition-delay: 0.35s;
+}
+
+/* the installation's stages light one after another */
+.js .stages li {
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s,
+    background-color 0.4s;
+}
+.js .stages.is-waiting li {
+  border-color: var(--color-line-2);
+  box-shadow: none;
+}
+.js .stages li.is-lit:not(:last-child) {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line-2));
+  background-color: #0f1512;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .js .bars .bar-fill {
+    transform: none;
+  }
+}
