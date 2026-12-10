@@ -1,142 +1,46 @@
-# 💼 Portfolio Website
+# Hocine Bechebil · portfolio
 
-A modern, professional portfolio website showcasing my full-stack development projects and skills. Built with React, TypeScript, and Tailwind CSS.
+The personal site: a home page and a page per project (Solaris, H-Tech).
 
-## 🚀 Tech Stack
+## Stack
 
-- **Frontend:** React 19, TypeScript
-- **Styling:** Tailwind CSS 4
-- **Build Tool:** Vite
-- **Icons:** React Icons (Heroicons, Font Awesome)
-- **Animations:** CSS Transitions & Transforms
-- **Email Service:** EmailJS
-- **Deployment:** Vercel (or your hosting platform)
+- **React Router v7** (framework mode) on **Vite**, **React 19**, **TypeScript** (strict).
+- Static: every page is pre-rendered to HTML at build time (its own title and link preview), then React takes over in
+  the browser. No server runs in production (`ssr: false` + `prerender` in `react-router.config.ts`).
+- **Tailwind CSS v4**: the design tokens live in `app/styles/app.css` (`@theme`). The few complex pieces (the 3D hero
+  stack, the project panels, the Solaris system maps) have their own CSS files next to it.
+- Self-hosted variable fonts (Sora, Inter, JetBrains Mono) in `public/fonts/`; screenshots in `public/images/`.
+- **Vercel** hosting and Vercel Analytics.
 
-## ✨ Features
+## Commands
 
-- 🎨 **Modern Design** - Clean, professional UI with dark mode theme
-- 📱 **Fully Responsive** - Optimized for all devices (mobile, tablet, desktop)
-- 🎯 **Project Showcase** - Detailed case studies with tech stack and project types
-- � **Contact Form** - Integrated EmailJS for direct client inquiries
-- ⚡ **Performance Optimized** - Fast loading with Vite and optimized assets
-- 🎭 **Smooth Animations** - Polished transitions and hover effects
-- 🔍 **SEO Ready** - Semantic HTML and meta tags
-
-## 📂 Project Structure
-
-```
-portfolio/
-├── public/
-│   └── projects/          # Project images and assets
-├── src/
-│   ├── components/
-│   │   ├── layout/        # Navbar, Footer
-│   │   ├── sections/      # Hero, About, Projects, Process, Contact
-│   │   └── ui/            # Reusable components (Button, ProjectCard, etc.)
-│   ├── data/              # Project data, process steps, skills
-│   ├── App.tsx            # Main app component
-│   └── index.css          # Global styles and utilities
-└── .env                   # Environment variables (EmailJS config)
+```sh
+npm install
+npm run dev        # development server
+npm run build      # pre-renders every page into build/client
+npm run preview    # serves build/client like Vercel does (clean URLs, 404.html), on http://127.0.0.1:4173
+npm run check      # lint + type check + build (what CI runs)
 ```
 
-## �️ Local Development
+## Where things are
 
-### Prerequisites
-- Node.js 18+ and npm
+| Path | What |
+|---|---|
+| `app/content/` | All text, numbers and links: `site.ts` (name, email, links, menu), `home.ts`, `projects.ts`, `solaris.ts`, `h-tech.ts`. Text may use `` `code` `` and `**bold**`. |
+| `app/routes/` | One file per page: `home.tsx`, `solaris.tsx`, `h-tech.tsx`, `not-found.tsx`. |
+| `app/components/layout/` | Header (with the phone menu) and footer. |
+| `app/components/home/` | The home page's sections: hero (and its 3D stack), experience, project panels, about, contact. |
+| `app/components/case-study/` | A project page's blocks; `system-map/` is the animated before/after map of each Solaris problem. |
+| `app/components/ui/` | Shared pieces: buttons, section header, icons, screenshot frame, tags, scroll reveal. |
+| `app/styles/` | Tokens, fonts and base styles (`app.css`), and the CSS of the complex pieces. |
 
-### Installation
+## Before the first deploy
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Hocine-Bec/portfolio.git
-   cd portfolio
-   ```
+- Set `site.url` in `app/content/site.ts` to the site's address, so link previews get their URL and image.
+- Vercel: `vercel.json` sets the build (`npm run build`, output `build/client`); no dashboard change should be needed.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Accessibility and motion
 
-3. **Set up environment variables**
-   
-   Create a `.env` file in the root directory:
-   ```env
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   ```
-
-4. **Run development server**
-   ```bash
-   npm run dev
-   ```
-   
-   Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-The optimized build will be in the `dist/` folder.
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## � EmailJS Setup
-
-The contact form uses EmailJS for email delivery. To set it up:
-
-1. Create a free account at [emailjs.com](https://www.emailjs.com/)
-2. Add an email service (Gmail, Outlook, etc.)
-3. Create an email template with these variables:
-   - `{{from_name}}` - Client's name
-   - `{{from_email}}` - Client's email
-   - `{{message}}` - Their message
-   - `{{reply_to}}` - Reply-to address
-4. Copy your Service ID, Template ID, and Public Key
-5. Add them to your `.env` file
-6. Restart the dev server
-
-## 🎨 Customization
-
-### Colors
-Primary colors are defined in `src/index.css`:
-```css
---color-primary: #0EA5E9;        /* Sky blue */
---color-primary-dark: #0284C7;   /* Darker blue */
-```
-
-### Content
-- **Projects:** Edit `src/data/projects.ts`
-- **Skills:** Edit `src/data/skills.ts`
-- **Process Steps:** Edit `src/data/process.ts`
-- **Personal Info:** Update components in `src/components/sections/`
-
-## 📦 Key Dependencies
-
-```json
-{
-  "react": "^19.0.0",
-  "react-dom": "^19.0.0",
-  "typescript": "~5.6.2",
-  "@emailjs/browser": "^4.4.1",
-  "react-hot-toast": "^2.4.1",
-  "react-icons": "^5.4.0"
-}
-```
-
-## 📬 Contact
-
-**Hocine Bechebil**
-- Email: Bechebil.Houcin@gmail.com
-- LinkedIn: [linkedin.com/in/hocine-bechebil](https://linkedin.com/in/hocine-bechebil)
-- GitHub: [github.com/Hocine-Bec](https://github.com/Hocine-Bec)
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+- Every page works without JavaScript (pre-rendered), with the keyboard (visible focus, a skip link, the phone menu
+  and project panels manage focus) and with reduced motion (everything shown, nothing animates).
+- Scroll motion only applies when JavaScript runs (the `js` class on `<html>`).
