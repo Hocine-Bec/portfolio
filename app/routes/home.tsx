@@ -1,3 +1,6 @@
+import { About } from "~/components/home/About";
+import { Contact } from "~/components/home/Contact";
+import { Experience } from "~/components/home/Experience";
 import { Hero } from "~/components/home/Hero";
 import { site } from "~/content/site";
 import { pageMeta } from "~/lib/meta";
@@ -9,6 +12,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Experience />
+      <About />
+      <Contact />
     </>
   );
 }
