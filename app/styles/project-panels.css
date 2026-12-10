@@ -1,0 +1,213 @@
+/* =====================================================================================================
+   Projects: expanding panels. On wide screens one panel is open (the feature layout: picture, story,
+   numbers); the others are slim with a vertical title. Hover or a click opens one. Below 1021px they stack,
+   all open. Which panel is open and what can take focus is handled in ProjectPanels.tsx.
+   ===================================================================================================== */
+.panels {
+  display: flex;
+  gap: 14px;
+  height: 720px;
+}
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #464b54;
+  border-radius: 22px;
+  background: linear-gradient(160deg, var(--color-panel), #0b0c10 75%);
+  transition:
+    flex-grow 0.8s var(--ease-out-soft),
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+.panel.is-open {
+  flex-grow: 4.2;
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px var(--color-accent),
+    0 30px 90px -40px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+.panel:not(.is-open):hover {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  box-shadow: 0 24px 70px -40px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* the closed panel: a button covering it */
+.panel-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transition: opacity 0.3s;
+}
+.panel-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+  border-radius: 22px;
+}
+.panel.is-open .panel-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+.panel-toggle .num {
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+.panel-toggle .vertical {
+  flex: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 44px/1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.panel-toggle .thumb {
+  display: block;
+  height: 150px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-2);
+  border-radius: 12px;
+  background: #07070a;
+  opacity: 0.65;
+  filter: saturate(0.6);
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+.panel-toggle .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.panel-toggle .thumb pre {
+  margin: 0;
+  padding: 12px;
+  font: 400 10px/1.7 var(--font-mono);
+  color: var(--color-text);
+  white-space: pre-wrap;
+}
+.panel:not(.is-open):hover .thumb {
+  opacity: 0.9;
+  filter: none;
+}
+.panel-toggle .status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.panel-toggle .plus {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 50%;
+  font: 400 20px/1 var(--font-sans);
+  font-style: normal;
+  color: var(--color-fg);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.3s;
+}
+.panel:not(.is-open):hover .plus {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: rotate(90deg);
+}
+
+/* the open panel: the feature layout */
+.panel-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.25s;
+}
+.panel.is-open .panel-body {
+  opacity: 1;
+  pointer-events: auto;
+}
+.panel-body .visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 24px 0 24px 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-2);
+  border-radius: 14px;
+  background: #07070a;
+}
+.panel-body .visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.panel-body .visual pre {
+  margin: 0;
+  padding: 28px;
+  font: 400 14px/1.9 var(--font-mono);
+  color: var(--color-text);
+  white-space: pre-wrap;
+}
+.panel-body .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 28px 30px;
+}
+
+@media (max-width: 1020px) {
+  .panels {
+    flex-direction: column;
+    height: auto;
+  }
+  .panel,
+  .panel.is-open {
+    flex: none;
+  }
+  .panel-toggle {
+    display: none;
+  }
+  .panel-body {
+    position: relative;
+    grid-template-columns: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .panel-body .visual {
+    height: 220px;
+    margin: 20px 20px 0;
+  }
+  .panel-body .visual pre {
+    padding: 16px;
+    font-size: 11px;
+  }
+  .panel-body .text {
+    padding: 22px 20px 24px;
+  }
+}
